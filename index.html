@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>취침 알림 - 나만의 수면 메이트</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary-fixed-dim": "#c2c1ff",
+              "surface-container-high": "#e6e8eb",
+              "on-secondary": "#ffffff",
+              "surface": "#f7f9fc",
+              "primary": "#4441cc",
+              "inverse-primary": "#c2c1ff",
+              "inverse-on-surface": "#eff1f4",
+              "outline-variant": "#c7c4d7",
+              "tertiary-fixed-dim": "#ffb2bf",
+              "secondary": "#5b5e68",
+              "on-surface-variant": "#464554",
+              "error-container": "#ffdad6",
+              "surface-container-lowest": "#ffffff",
+              "outline": "#777586",
+              "on-tertiary-fixed": "#3f0016",
+              "on-tertiary-fixed-variant": "#90003b",
+              "on-secondary-fixed-variant": "#434750",
+              "on-primary-fixed": "#0c006b",
+              "secondary-container": "#e0e2ee",
+              "background": "#f7f9fc",
+              "on-tertiary": "#ffffff",
+              "surface-container-highest": "#e0e3e6",
+              "surface-dim": "#d8dadd",
+              "inverse-surface": "#2d3133",
+              "tertiary-fixed": "#ffd9de",
+              "on-error": "#ffffff",
+              "surface-container-low": "#f2f4f7",
+              "on-primary": "#ffffff",
+              "primary-container": "#5e5ce6",
+              "surface-bright": "#f7f9fc",
+              "on-secondary-container": "#61646e",
+              "on-primary-fixed-variant": "#332dbc",
+              "on-tertiary-container": "#fff0f1",
+              "surface-container": "#eceef1",
+              "on-surface": "#191c1e",
+              "on-error-container": "#93000a",
+              "tertiary": "#ad0048",
+              "surface-variant": "#e0e3e6",
+              "secondary-fixed": "#e0e2ee",
+              "on-secondary-fixed": "#181b24",
+              "on-background": "#191c1e",
+              "error": "#ba1a1a",
+              "on-primary-container": "#f4f1ff",
+              "surface-tint": "#4d4ad5",
+              "tertiary-container": "#d02960",
+              "primary-fixed": "#e2dfff",
+              "secondary-fixed-dim": "#c4c6d2"
+            },
+            fontFamily: {
+              "headline": ["Manrope", "sans-serif"],
+              "body": ["Manrope", "sans-serif"],
+              "label": ["Manrope", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #4441cc 0%, #5e5ce6 100%);
+        }
+        .glass-effect {
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+        body {
+            font-family: 'Manrope', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#f7f9fc]/80 backdrop-blur-xl dark:bg-[#191c1e]/80 shadow-[0_8px_32px_0_rgba(68,65,204,0.05)] flex items-center justify-between px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#4441cc] dark:text-[#5e5ce6]" data-icon="dark_mode">dark_mode</span>
+<span class="text-lg font-extrabold tracking-tighter text-[#4441cc] dark:text-[#f7f9fc]">취침 알림</span>
+</div>
+</nav>
+<main class="pt-24">
+<!-- Hero Section -->
+<section class="px-6 py-16 lg:py-24 max-w-7xl mx-auto text-center">
+<h1 class="text-4xl lg:text-6xl font-extrabold tracking-tight text-on-surface mb-4 leading-tight">
+            목표 취침 시간,<br/>혼자선 못 지키잖아요
+        </h1>
+<p class="text-[15px] text-[#6B7280] mb-4 text-center">친구가 감시자가 됩니다. 카카오톡으로, 설치 없이.</p>
+<p class="text-lg lg:text-xl text-on-surface-variant mb-10 max-w-2xl mx-auto leading-relaxed">
+            친구를 수신자로 등록하면 내가 못 자면 친구에게 문자가 가요
+        </p>
+<div class="flex flex-col items-center gap-4 w-full max-w-sm mx-auto">
+<p class="text-[13px] font-semibold text-[#4F46E5] tracking-tight mb-2">🎁 얼리버드 혜택 · 프리미엄 1개월 무료</p>
+<form class="w-full flex flex-col gap-3" id="hero-email-form" onsubmit="event.preventDefault(); document.getElementById('hero-email-form').classList.add('hidden'); document.getElementById('success-message').classList.remove('hidden');">
+<input class="w-full px-4 py-[14px] border border-[#E5E7EB] rounded-[12px] focus:ring-2 focus:ring-[#4F46E5] focus:border-transparent outline-none transition-all" placeholder="이메일을 입력해주세요" required="" type="email"/>
+<button class="w-full bg-[#4F46E5] text-white py-[14px] rounded-[12px] font-bold text-lg hover:brightness-110 transition-all active:scale-[0.98]" type="submit">
+                    얼리버드 신청하기 →
+                </button>
+</form>
+<div class="hidden py-4" id="success-message">
+<p class="text-[#4F46E5] font-semibold text-center">신청 완료! 🎉 출시 후 프리미엄 1개월 무료 혜택을 드릴게요.</p>
+</div>
+<p class="text-[12px] text-[#9CA3AF] font-medium text-center">현재 베타 테스터 모집 중 · 무료</p>
+</div>
+<div class="mt-16 relative mx-auto max-w-[280px]">
+<div class="absolute -inset-10 bg-primary-fixed-dim/20 blur-[100px] rounded-full"></div>
+<!-- High-fidelity Phone Frame with KakaoTalk Notification UI -->
+<div class="relative z-10 mx-auto bg-black rounded-[3rem] p-3 shadow-2xl border-[6px] border-[#1a1c1e] aspect-[9/19.5]">
+<div class="bg-white rounded-[2.2rem] h-full overflow-hidden flex flex-col">
+<!-- KakaoTalk Header -->
+<div class="bg-[#FEE500] px-4 py-3 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-5 h-5 bg-[#3A1D1D] rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-[#FEE500] text-[14px] scale-125" style="font-variation-settings: 'FILL' 1">chat_bubble</span>
+</div>
+<span class="text-[11px] font-bold text-[#3A1D1D]">카카오톡</span>
+</div>
+<div class="flex gap-1.5 items-center">
+<div class="w-1.5 h-1.5 bg-[#3A1D1D]/30 rounded-full"></div>
+<div class="w-1.5 h-1.5 bg-[#3A1D1D]/30 rounded-full"></div>
+</div>
+</div>
+<!-- App Content: Notification -->
+<div class="flex-1 px-4 py-8 flex flex-col">
+<div class="bg-gray-50 rounded-2xl p-4 shadow-sm border border-gray-100 mb-6">
+<div class="flex items-center gap-2 mb-3">
+<div class="w-8 h-8 bg-[#4441cc] rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[18px]" data-icon="bedtime">bedtime</span>
+</div>
+<div>
+<p class="text-[10px] font-bold text-gray-400">알림톡</p>
+<h4 class="text-[13px] font-extrabold text-[#3A1D1D] -mt-0.5">취침알림</h4>
+</div>
+</div>
+<p class="text-[13px] leading-relaxed text-[#3A1D1D] font-medium mb-4">
+<strong>김지수</strong>님이 목표 취침 시간(<span class="text-primary font-bold">23:00</span>)을 지키지 못했습니다. 한마디 해주세요! 💬
+                            </p>
+<div class="grid grid-cols-2 gap-2 mt-2">
+<button class="bg-[#FEE500] text-[#3A1D1D] py-2.5 rounded-lg text-[11px] font-bold shadow-sm">수락</button>
+<button class="bg-[#F2F2F2] text-[#3A1D1D] py-2.5 rounded-lg text-[11px] font-bold shadow-sm">거부</button>
+</div>
+</div>
+</div>
+<!-- Keyboard Area Mockup -->
+<div class="bg-gray-100 h-40 mt-auto p-2 flex flex-col gap-1">
+<div class="w-full h-2 bg-gray-200 rounded-full mx-auto max-w-[80px] mb-2"></div>
+<div class="grid grid-cols-3 gap-1">
+<div class="bg-white h-8 rounded shadow-sm"></div>
+<div class="bg-white h-8 rounded shadow-sm"></div>
+<div class="bg-white h-8 rounded shadow-sm"></div>
+</div>
+<div class="grid grid-cols-3 gap-1">
+<div class="bg-white h-8 rounded shadow-sm"></div>
+<div class="bg-white h-8 rounded shadow-sm"></div>
+<div class="bg-white h-8 rounded shadow-sm"></div>
+</div>
+</div>
+</div>
+<!-- Dynamic Island-like notch -->
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-20 h-5 bg-black rounded-b-xl"></div>
+</div>
+</div>
+</section>
+<!-- KakaoTalk Highlight Section -->
+<section class="bg-surface-container-low py-24 px-6 overflow-hidden">
+<div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div class="order-2 lg:order-1">
+<div class="relative max-w-sm mx-auto">
+<div class="bg-[#FEE500] rounded-3xl p-6 shadow-xl relative animate-bounce-subtle">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="bedtime">bedtime</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-xs font-bold text-black/60">취침 알림</span>
+<div class="bg-white p-3 rounded-2xl rounded-tl-none text-sm text-on-surface shadow-sm text-left">
+                                    "지수가 아직 잠들지 않았습니다. 응원 한마디 어때요? 🌙"
+                                </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="text-center lg:text-left order-1 lg:order-2">
+<h2 class="text-3xl lg:text-4xl font-extrabold text-on-surface mb-6">카카오톡으로 바로 받아요</h2>
+<p class="text-lg text-on-surface-variant font-medium">
+                    별도의 앱 설치 없이도 메이트들은 실시간 알림을 받을 수 있습니다.
+                </p>
+</div>
+</div>
+</section>
+<!-- How It Works Section -->
+<section class="py-24 px-6 lg:px-24">
+<div class="max-w-7xl mx-auto">
+<h2 class="lg:text-4xl font-extrabold text-center text-on-surface mb-16 text-2xl">단 3단계로 지키는 수면 약속</h2>
+<div class="flex flex-col gap-8 max-w-lg mx-auto">
+<div class="bg-surface-container-lowest p-8 rounded-3xl border border-outline-variant/30 flex items-start gap-6">
+<div class="w-12 h-12 bg-primary-fixed-dim/40 rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="schedule">schedule</span>
+</div>
+<div>
+<h3 class="text-xl font-bold mb-1">1. 취침 목표 설정</h3>
+<p class="text-on-surface-variant">목표 취침 시간을 설정하세요.</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-3xl border border-outline-variant/30 flex items-start gap-6">
+<div class="w-12 h-12 bg-primary-fixed-dim/40 rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="person_add">person_add</span>
+</div>
+<div>
+<h3 class="text-xl font-bold mb-1">2. 수신자 등록</h3>
+<p class="text-on-surface-variant">스터디 메이트를 등록하세요.</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-3xl border border-outline-variant/30 flex items-start gap-6">
+<div class="w-12 h-12 bg-primary-fixed-dim/40 rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="chat">chat</span>
+</div>
+<div>
+<h3 class="text-xl font-bold mb-1">3. 못 자면 알림 발송</h3>
+<p class="text-on-surface-variant">미취침 시 메이트에게 알림 발송.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Trust/Badge Section -->
+<section class="bg-surface py-16 px-6">
+<div class="max-w-xl mx-auto grid grid-cols-3 gap-2">
+<div class="flex flex-col items-center gap-2 text-center">
+<div class="w-8 h-8 bg-secondary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="security">security</span>
+</div>
+<span class="font-bold text-on-surface-variant text-[12px] leading-tight">개인정보<br/>안전 보호</span>
+</div>
+<div class="flex flex-col items-center gap-2 text-center">
+<div class="w-8 h-8 bg-secondary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="link">link</span>
+</div>
+<span class="font-bold text-on-surface-variant text-[12px] leading-tight">카카오<br/>공식 연동</span>
+</div>
+<div class="flex flex-col items-center gap-2 text-center">
+<div class="w-8 h-8 bg-secondary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="volunteer_activism">volunteer_activism</span>
+</div>
+<span class="font-bold text-on-surface-variant text-[12px] leading-tight">무료로<br/>시작</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low w-full py-12 px-6 border-t border-outline-variant/10">
+<div class="flex flex-col md:flex-row justify-between items-start gap-8 max-w-7xl mx-auto">
+<div class="flex flex-col gap-4">
+<span class="text-base font-bold text-on-surface">취침 알림</span>
+<p class="text-xs uppercase tracking-widest text-on-surface-variant">
+                © 2024 취침 알림. All rights reserved.
+            </p>
+</div>
+<div class="flex flex-wrap gap-8">
+<a class="text-xs uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" href="#">Features</a>
+<a class="text-xs uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" href="#">Study Mate</a>
+<a class="text-xs uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy</a>
+</div>
+</div>
+</footer>
+<style>
+    @keyframes bounce-subtle {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-12px); }
+    }
+    .animate-bounce-subtle {
+        animation: bounce-subtle 4s ease-in-out infinite;
+    }
+</style>
+</body></html>
